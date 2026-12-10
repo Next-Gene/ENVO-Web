@@ -1,0 +1,46 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "paths": {
+      "@design-system/*": ["./src/design-system/*"],
+      "@core": ["./src/app/core/index.ts"],
+      "@core/*": ["./src/app/core/*"],
+      "@shared": ["./src/app/shared/index.ts"],
+      "@shared/*": ["./src/app/shared/*"],
+      "@landing": ["./src/app/projects/landing/index.ts"],
+      "@landing/*": ["./src/app/projects/landing/*"],
+      "@dashboard": ["./src/app/projects/dashboard/index.ts"],
+      "@dashboard/*": ["./src/app/projects/dashboard/*"],
+      "@github": ["./src/app/projects/github/index.ts"],
+      "@github/*": ["./src/app/projects/github/*"],
+      "@slack": ["./src/app/projects/slack/index.ts"],
+      "@slack/*": ["./src/app/projects/slack/*"],
+      "@jira": ["./src/app/projects/jira/index.ts"],
+      "@jira/*": ["./src/app/projects/jira/*"]
+    }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.spec.json" }
+  ]
+}
