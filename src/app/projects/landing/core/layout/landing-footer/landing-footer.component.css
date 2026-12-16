@@ -1,0 +1,18 @@
+:host { display: block; }
+.container { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+.footer { padding: 4.5rem 0 1.35rem; background: var(--landing-footer); color: var(--landing-footer-ink); }
+.footer__main { display: grid; grid-template-columns: minmax(14rem, 1.6fr) repeat(3, minmax(8rem, 1fr)); gap: 3rem; padding-bottom: 3.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; color: white; text-decoration: none; }
+.brand__mark { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: .65rem; background: var(--landing-accent-bright); color: white; font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.brand__name { font-size: 1.18rem; font-weight: 750; letter-spacing: -.055em; }
+.brand__period { color: var(--landing-accent-bright); }
+.footer__brand-block > p { max-width: 19rem; margin: 1.15rem 0 0; color: var(--landing-footer-muted); font-size: .9rem; line-height: 1.75; }
+.footer__column { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; }
+.footer__column h2 { margin: .15rem 0 .4rem; color: white; font-size: .85rem; font-weight: 650; }
+.footer__column a, .footer__column span { color: var(--landing-footer-muted); font-size: .82rem; line-height: 1.5; text-decoration: none; }
+.footer__column a:hover, .footer__bottom a:hover { color: white; }
+.footer__note { max-width: 13rem; color: var(--landing-footer-subtle) !important; font-size: .74rem !important; }
+.footer__bottom { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--landing-footer-line); }
+.footer__bottom p, .footer__bottom a { margin: 0; color: var(--landing-footer-subtle); font-size: .76rem; text-decoration: none; }
+@media (max-width: 760px) { .footer__main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; } .footer__brand-block { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .container { width: min(100% - 2rem, 76rem); } .footer { padding-top: 3.5rem; } .footer__main { gap: 2rem 1rem; } .footer__bottom { flex-direction: column; } }

@@ -1,0 +1,67 @@
+<section class="portfolio" id="portfolio" aria-labelledby="portfolio-title" [class.portfolio--chat-only]="true">
+  <div class="portfolio__heading">
+    <p class="portfolio__eyebrow">ENVO <span>·</span> CHAT WORKSPACE</p>
+    <h2 id="portfolio-title">CHAT, MADE<br /><span>TO FLOW.</span></h2>
+    <p class="portfolio__intro"><span aria-hidden="true">◌</span> Real screens from ENVO Chat. Swipe through the app.</p>
+  </div>
+
+  <div class="portfolio__controls" aria-label="Chat screen carousel controls">
+    <span class="portfolio__control-label">EXPLORE SCREENS</span>
+    <button type="button" aria-label="Previous projects" [disabled]="activeProject === 0" (click)="move(-1)"><span aria-hidden="true">←</span></button>
+    <button type="button" aria-label="Next projects" [disabled]="activeProject === projects.length - 1" (click)="move(1)"><span aria-hidden="true">→</span></button>
+  </div>
+
+  <div #track class="portfolio__track" role="region" aria-label="Selected digital projects, swipe or scroll horizontally" tabindex="0" (scroll)="updateActiveProject($event)" (pointerdown)="startDrag($event)" (pointermove)="drag($event)" (pointerup)="stopDrag()" (pointercancel)="stopDrag()" (pointerleave)="stopDrag()" (keydown)="handleKeydown($event)">
+    @for (project of projects; track project.number; let index = $index) {
+      <article class="portfolio-card" [class.portfolio-card--featured]="index === activeProject">
+        <div class="phone" [class]="'phone phone--' + project.kind">
+          <div class="phone__rim">
+            <div class="phone__screen">
+              <div class="phone__status"><span>21:56</span><span class="phone__dynamic-island"></span><span>▂▅▇ <i>◕</i> ▰</span></div>
+              <div class="site" [class]="'site site--' + project.kind">
+                <div class="site__topbar"><span class="site__monogram">{{ project.client.slice(0, 1) }}</span><span class="site__wordmark">{{ project.client }}</span><span class="site__top-actions">♡　⌕　≡</span></div>
+                @if (project.kind === 'estate') {
+                  <div class="site__photo"><img [src]="project.image" [style.object-position]="project.imagePosition" [alt]="project.description" loading="lazy" /><span class="site__shade"></span></div>
+                  <div class="site__copy site__copy--over"><small>PROPERTY · HUNGARY</small><h3>{{ project.headline }}</h3><p>{{ project.description }}</p><span class="site__search">⌕　Explore exceptional homes　<span>→</span></span></div>
+                } @else if (project.kind === 'mobility') {
+                  <div class="mobility-brand"><span>EV · READY FOR TOMORROW</span><h3>{{ project.headline }}</h3><p>{{ project.description }}</p><b>Find your charging point <i>→</i></b></div>
+                  <div class="site__photo site__photo--car"><img [src]="project.image" [style.object-position]="project.imagePosition" [alt]="project.description" loading="lazy" /><span class="charge-orbit">⚡</span></div>
+                  <div class="charge-metrics"><span><b>336</b>AC chargers</span><span><b>48</b>rapid stations</span><span><b>24/7</b>live status</span></div>
+                } @else if (project.kind === 'craft') {
+                  <div class="site__photo site__photo--craft"><img [src]="project.image" [style.object-position]="project.imagePosition" [alt]="project.description" loading="lazy" /></div>
+                  <div class="craft-copy"><small>HANDMADE WITH LOVE</small><h3>{{ project.headline }}</h3><p>{{ project.description }}</p><span>Explore the collection　→</span></div>
+                } @else if (project.kind === 'sport') {
+                  <div class="sport-photo"><img [src]="project.image" [style.object-position]="project.imagePosition" [alt]="project.description" loading="lazy" /><span class="sport-score"><small>EUROPEAN CUP · FINAL</small><b>BUDAPEST　<span>02 : 00</span>　AMSTERDAM</b></span></div>
+                  <div class="game-actions"><span>🏀 LIVE · PLAY BY PLAY</span><b>VIEW MATCH</b></div>
+                } @else if (project.kind === 'chat') {
+                  <img class="chat-screenshot" [src]="project.image" [alt]="project.description" loading="lazy" />
+                } @else if (project.kind === 'travel') {
+                  <div class="travel-label">CURATED GETAWAYS <span>↗</span></div>
+                  <div class="travel-list">
+                    <div class="travel-card"><img [src]="project.image" [style.object-position]="project.imagePosition" alt="A sunlit European destination" loading="lazy" /><span>ITALY · TUSCANY</span><b>Find your own somewhere.</b><small>From € 240 / night　↗</small></div>
+                    <div class="travel-card travel-card--second"><img src="/portfolio-internest-travel.jpg" alt="A tropical hideaway in Thailand" loading="lazy" /><span>THAILAND · PHUKET</span><b>Slow mornings, warm water.</b><small>From € 310 / night　↗</small></div>
+                  </div>
+                } @else {
+                  <div class="systems-label">DIGITAL BOOKS <span>EDITOR’S PICK</span></div>
+                  <div class="systems-copy"><small>BUILT FOR COMPLEXITY</small><h3>{{ project.headline }}</h3><p>{{ project.description }}</p></div>
+                  <div class="systems-photo"><img [src]="project.image" [style.object-position]="project.imagePosition" [alt]="project.description" loading="lazy" /><span class="book-cover"><small>THE STORIES WE CARRY</small><b>Örökké lesz.</b><i>MAGYAR MENEDÉK KIADÓ</i></span></div>
+                  <div class="systems-stat"><b>NEW</b><span>inspiring voices</span><b>240+</b><span>books to explore</span></div>
+                }
+                <div class="site__browser"><span class="browser-back">‹</span><span>{{ project.client.toLowerCase().replace(' ', '') }}.com</span><span>↻　···</span></div>
+              </div>
+              <div class="phone__home-indicator"></div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card__caption">
+          <span class="portfolio-card__category">{{ project.category }} <i>·</i> {{ project.number }}</span>
+          <span class="portfolio-card__client">{{ project.client }} <b aria-hidden="true">↗</b></span>
+          <h3 class="portfolio-card__headline">{{ project.headline }}</h3>
+          <p class="portfolio-card__description">{{ project.description }}</p>
+        </div>
+      </article>
+    }
+  </div>
+  <div class="portfolio__bottom"><span class="portfolio__bottom-mark" aria-hidden="true">✳</span><span class="portfolio__bottom-primary">One workspace. Every conversation.</span><span class="portfolio__bottom-secondary">CHAT · CHANNELS · VIDEO</span></div>
+  <span class="portfolio__sr-status" aria-live="polite" aria-atomic="true">Showing {{ projects[activeProject].client }}, project {{ activeProject + 1 }} of {{ projects.length }}</span>
+</section>

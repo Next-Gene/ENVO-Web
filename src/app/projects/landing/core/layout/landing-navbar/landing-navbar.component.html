@@ -1,0 +1,33 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+    <a class="brand" href="#home" [attr.aria-label]="COMPANY_NAME + ' home'" (click)="navigateTo($event, '#home')">
+      <span class="brand__mark" aria-hidden="true">e</span>
+      <span class="brand__name">{{ COMPANY_NAME }}<span class="brand__period">.</span></span>
+    </a>
+
+    <div id="mobile-navigation" class="navbar__links" [class.navbar__links--open]="menuOpen">
+      @for (item of NAVIGATION_ITEMS; track item.href) {
+        <a class="navbar__link" [href]="item.href" (click)="navigateTo($event, item.href)">{{ item.label }}</a>
+      }
+      <a class="button button--small navbar__mobile-cta" href="#contact" (click)="navigateTo($event, '#contact')">
+        Let's talk <landing-icon name="arrow-up-right" [size]="16" />
+      </a>
+    </div>
+
+    <a class="button button--small navbar__desktop-cta" href="#contact" (click)="navigateTo($event, '#contact')">
+      Let's talk <landing-icon name="arrow-up-right" [size]="16" />
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="mobile-navigation"
+      [attr.aria-label]="menuOpen ? 'Close navigation menu' : 'Open navigation menu'"
+      (click)="toggleMenu()"
+    >
+      <landing-icon [name]="menuOpen ? 'close' : 'menu'" [size]="22" />
+    </button>
+  </nav>
+</header>

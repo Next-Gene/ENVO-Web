@@ -1,0 +1,17 @@
+<section class="contact section" id="contact" aria-labelledby="contact-title">
+  <div class="container contact__panel">
+    <div class="contact__content">
+      <p class="contact__eyebrow"><span></span> Let's make it happen</p>
+      <h2 id="contact-title">Good engineering starts with a conversation.</h2>
+      <p>Have a complex system, an engineering challenge, or a direction you want to explore? Let's talk.</p>
+      @if (CONTACT_EMAIL) {
+        <a class="button button--light" [href]="'mailto:' + CONTACT_EMAIL">
+          Let's talk <landing-icon name="arrow-up-right" [size]="18" />
+        </a>
+      } @else {
+        <span id="contact-details" class="contact__placeholder">Contact details will be available here soon.</span>
+      }
+    </div>
+    <div class="contact__decoration" aria-hidden="true"><span class="contact__circle contact__circle--one"></span><span class="contact__circle contact__circle--two"></span><span class="contact__cross"><landing-icon name="sparkles" [size]="28" /></span><span class="contact__line contact__line--one"></span><span class="contact__line contact__line--two"></span><span class="contact__dot"></span></div>
+  </div>
+</section>

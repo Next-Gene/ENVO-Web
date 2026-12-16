@@ -1,0 +1,37 @@
+<footer class="footer">
+  <div class="container footer__main">
+    <div class="footer__brand-block">
+      <a class="brand" href="#home" [attr.aria-label]="COMPANY_NAME + ' home'">
+        <span class="brand__mark" aria-hidden="true">e</span>
+        <span class="brand__name">{{ COMPANY_NAME }}<span class="brand__period">.</span></span>
+      </a>
+      <p>{{ COMPANY_DESCRIPTION }}</p>
+    </div>
+
+    <div class="footer__column">
+      <h2>Explore</h2>
+      @for (item of NAVIGATION_ITEMS; track item.href) {
+        <a [href]="item.href">{{ item.label }}</a>
+      }
+    </div>
+
+    <div class="footer__column">
+      <h2>Services</h2>
+      @for (item of FOOTER_SERVICE_LINKS; track item.label) {
+        <a [href]="item.href">{{ item.label }}</a>
+      }
+    </div>
+
+    <div class="footer__column footer__social">
+      <h2>Find us</h2>
+      @for (item of SOCIAL_LINKS; track item.label) {
+        <span>{{ item.label }}</span>
+      }
+      <span class="footer__note">Add official social profile links here.</span>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© {{ currentYear }} {{ COMPANY_NAME }}. All rights reserved.</p>
+    <a href="#home">Back to top ↑</a>
+  </div>
+</footer>
