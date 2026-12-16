@@ -1,7 +1,23 @@
-<footer class="footer">
+<a
+  class="back-to-top-fab"
+  [class.is-visible]="showFloatingBackToTop()"
+  href="#home"
+  aria-label="Back to top"
+  title="Back to top"
+  [attr.tabindex]="showFloatingBackToTop() ? 0 : -1"
+  [attr.aria-hidden]="!showFloatingBackToTop()"
+  (click)="scrollToTop($event)"
+>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 19V5" />
+    <path d="m5 12 7-7 7 7" />
+  </svg>
+</a>
+
+<footer #footerEl class="footer">
   <div class="container footer__main">
     <div class="footer__brand-block">
-      <a class="brand" href="#home" [attr.aria-label]="COMPANY_NAME + ' home'">
+      <a class="brand" href="#home" [attr.aria-label]="COMPANY_NAME + ' home'" (click)="scrollToTop($event)">
         <span class="brand__mark" aria-hidden="true">e</span>
         <span class="brand__name">{{ COMPANY_NAME }}<span class="brand__period">.</span></span>
       </a>
@@ -32,6 +48,6 @@
   </div>
   <div class="container footer__bottom">
     <p>© {{ currentYear }} {{ COMPANY_NAME }}. All rights reserved.</p>
-    <a href="#home">Back to top ↑</a>
+    <a href="#home" (click)="scrollToTop($event)">Back to top ↑</a>
   </div>
 </footer>
