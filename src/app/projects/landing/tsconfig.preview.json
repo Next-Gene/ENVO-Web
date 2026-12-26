@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "outDir": "./.preview-build",
+    "rootDir": ".",
+    "skipLibCheck": true,
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "types": [
+      "vite/client"
+    ]
+  },
+  "include": [
+    "preview-main.ts",
+    "landing.component.ts",
+    "core/**/*.ts",
+    "features/**/*.ts",
+    "shared/**/*.ts"
+  ]
+}

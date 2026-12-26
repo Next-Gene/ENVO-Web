@@ -1,0 +1,23 @@
+<section class="services section" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="services__heading">
+      <landing-section-heading
+        headingId="services-title"
+        eyebrow="What we do"
+        title="Software is the craft. Systems are the perspective."
+        description="ENVO focuses on thoughtful software engineering—from shaping digital systems and architecture to bringing structure and clarity to the work behind them."
+      />
+      <span class="services__index" aria-hidden="true">01 — 06</span>
+    </div>
+    <div class="services__grid">
+      @for (service of SERVICES; track service.title; let index = $index) {
+        <article class="service-card" landingReveal [style.--reveal-delay]="(index % 3) * 90 + 'ms'">
+          <div class="service-card__top"><span class="service-card__icon"><landing-icon [name]="service.icon" [size]="21" /></span><span class="service-card__number">0{{ index + 1 }}</span></div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          <a class="service-card__link" href="#contact" [attr.aria-label]="'Discuss ' + service.title"><landing-icon name="arrow-up-right" [size]="18" /></a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

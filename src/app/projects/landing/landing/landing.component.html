@@ -1,0 +1,29 @@
+<div class="landing-page">
+  <landing-navbar />
+  <nav class="scroll-guide" aria-label="Page progress and section navigation">
+    <span class="scroll-guide__label">Explore</span>
+    <span class="scroll-guide__track" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0% of page"><span class="scroll-guide__progress" aria-hidden="true"></span></span>
+    @for (section of progressSections; track section.id) {
+      <a class="scroll-guide__step" [href]="'#' + section.id" [attr.aria-label]="'Go to ' + section.label" [attr.aria-current]="section.id === activeSection ? 'location' : null">
+        <span class="scroll-guide__dot" aria-hidden="true"></span>
+        <span class="scroll-guide__name">{{ section.label }}</span>
+      </a>
+    }
+    <span class="scroll-guide__count">{{ activeIndex < 9 ? '0' : '' }}{{ activeIndex + 1 }} <i>/</i> {{ progressSections.length }}</span>
+  </nav>
+  <div class="scroll-progress" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0% of page"><span class="scroll-progress__fill"></span></div>
+  <div class="site-pointer-glow" aria-hidden="true"></div>
+  <main id="main-content">
+    <landing-home />
+    <landing-about />
+    <landing-services />
+    <landing-why-us />
+    <landing-engineering-perspective />
+    <landing-product-showcase />
+    <landing-portfolio-showcase />
+    <landing-direction />
+    <landing-process />
+    <landing-contact />
+  </main>
+  <landing-footer />
+</div>
