@@ -20,10 +20,17 @@ describe('LandingFooterComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('does not render any back-to-top button and centers copyright', () => {
+  it('shows floating back-to-top button after scrolling and centers copyright', () => {
     const host = fixture.nativeElement as HTMLElement;
-    expect(host.querySelector('.back-to-top-fab')).toBeNull();
-    expect(host.textContent).not.toContain('Back to top');
+    const fab = host.querySelector('.back-to-top-fab') as HTMLAnchorElement;
+    expect(fab).toBeTruthy();
+    expect(fab.classList.contains('is-visible')).toBe(false);
+
+    Object.defineProperty(window, 'scrollY', { value: 400, configurable: true });
+    window.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+
+    expect(fab.classList.contains('is-visible')).toBe(true);
     expect(host.querySelector('.footer__bottom')?.textContent).toContain('All rights reserved.');
   });
 });

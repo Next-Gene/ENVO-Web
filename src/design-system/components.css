@@ -340,6 +340,41 @@ landing-footer {
   .footer__links a:focus-visible, .brand:focus-visible { outline: 2px solid var(--landing-focus); outline-offset: 3px; border-radius: .25rem; }
   .footer__bottom { display: flex; justify-content: center; align-items: center; padding-top: 1rem; border-top: 1px solid var(--landing-footer-line); text-align: center; }
   .footer__bottom p { margin: 0; color: var(--landing-footer-subtle); font-size: .75rem; }
+
+  .back-to-top-fab {
+    position: fixed;
+    z-index: 35;
+    right: clamp(1rem, 2.5vw, 2rem);
+    bottom: 1.5rem;
+    display: grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 50%;
+    background: var(--landing-accent);
+    color: #fff;
+    box-shadow: 0 8px 22px rgb(32 29 50 / 24%);
+    text-decoration: none;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(.75rem) scale(.92);
+    transition: opacity .22s ease, transform .22s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .back-to-top-fab.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+  .back-to-top-fab:hover {
+    background: var(--landing-accent-hover);
+    transform: translateY(-2px) scale(1);
+    box-shadow: 0 12px 26px rgb(32 29 50 / 30%);
+  }
+  .back-to-top-fab:focus-visible {
+    outline: 3px solid var(--landing-focus);
+    outline-offset: 3px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -350,6 +385,7 @@ landing-footer {
   landing-footer {
     .container { width: min(100% - 2rem, 76rem); }
     .footer { padding: 1.5rem 0 1rem; }
+    .back-to-top-fab { right: 1rem; bottom: 1.25rem; width: 2.45rem; height: 2.45rem; }
   }
 }
 
