@@ -1,3 +1,8 @@
 import { Routes } from '@angular/router';
 
-export const LANDING_ROUTES: Routes = [];
+export const LANDING_ROUTES: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./landing/landing.component').then((c) => c.LandingComponent)
+  },
+];
