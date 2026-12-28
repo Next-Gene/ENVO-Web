@@ -1,13 +1,20 @@
-<section class="product-showcase" id="product-showcase" aria-labelledby="product-title">
+<section
+  class="product-showcase"
+  [class.product-showcase--embedded]="embedded"
+  [attr.id]="embedded ? null : 'product-showcase'"
+  [attr.aria-labelledby]="embedded ? null : 'product-title'"
+>
   <div class="container">
-    <div class="product-showcase__heading">
-      <div>
-        <p class="eyebrow"><span></span> A connected workspace, built for what’s next</p>
-        <h2 id="product-title">Less switching.<br /><span>More meaningful progress.</span></h2>
-        <p class="product-showcase__intro">One thoughtful workspace for the plans, conversations, code, and insights that move your team forward.</p>
+    @if (!embedded) {
+      <div class="product-showcase__heading">
+        <div>
+          <p class="eyebrow"><span></span> A connected workspace, built for what’s next</p>
+          <h2 id="product-title">Less switching.<br /><span>More meaningful progress.</span></h2>
+          <p class="product-showcase__intro">One thoughtful workspace for the plans, conversations, code, and insights that move your team forward.</p>
+        </div>
+        <span class="product-showcase__note"><i></i><span>Interactive product preview<small>Illustrative sample data</small></span></span>
       </div>
-      <span class="product-showcase__note"><i></i><span>Interactive product preview<small>Illustrative sample data</small></span></span>
-    </div>
+    }
 
     <div class="showcase" aria-label="ENVO product demonstrations">
       <div class="showcase__toolbar">
@@ -63,8 +70,12 @@
           }
         </div>
       </div>
-      <div class="showcase__disclaimer"><span class="disclaimer-icon">i</span> This is an interactive frontend demonstration with illustrative sample data—not a live product connection.</div>
+      @if (!embedded) {
+        <div class="showcase__disclaimer"><span class="disclaimer-icon">i</span> This is an interactive frontend demonstration with illustrative sample data—not a live product connection.</div>
+      }
     </div>
-    <div class="product-showcase__footer"><span>One workspace. Four connected ways to move forward.</span><span><i></i> Designed around your team</span></div>
+    @if (!embedded) {
+      <div class="product-showcase__footer"><span>One workspace. Four connected ways to move forward.</span><span><i></i> Designed around your team</span></div>
+    }
   </div>
 </section>

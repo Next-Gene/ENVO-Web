@@ -1,3 +1,14 @@
+@if (embedded) {
+  <div class="embedded-mobile">
+    <div class="embedded-mobile__screen">
+      <img
+        class="embedded-mobile__img"
+        [src]="projects[activeProject].image"
+        [alt]="projects[activeProject].description"
+      />
+    </div>
+  </div>
+} @else {
 <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title" [class.portfolio--chat-only]="true">
   <div class="portfolio__heading">
     <p class="portfolio__eyebrow">ENVO <span>·</span> CHAT WORKSPACE</p>
@@ -65,3 +76,4 @@
   <div class="portfolio__bottom"><span class="portfolio__bottom-mark" aria-hidden="true">✳</span><span class="portfolio__bottom-primary">One workspace. Every conversation.</span><span class="portfolio__bottom-secondary">CHAT · CHANNELS · VIDEO</span></div>
   <span class="portfolio__sr-status" aria-live="polite" aria-atomic="true">Showing {{ projects[activeProject].client }}, project {{ activeProject + 1 }} of {{ projects.length }}</span>
 </section>
+}

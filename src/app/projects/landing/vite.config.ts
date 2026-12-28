@@ -43,7 +43,7 @@ export default defineConfig({
   plugins: [angularInlineResources()],
   optimizeDeps: {
     noDiscovery: true,
-    include: ['@angular/compiler', '@angular/core', '@angular/platform-browser'],
+    include: ['@angular/compiler', '@angular/core', '@angular/forms', '@angular/platform-browser', '@angular/router'],
   },
   esbuild: {
     tsconfigRaw: {

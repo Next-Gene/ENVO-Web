@@ -19,4 +19,13 @@ describe('ContactComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('shows validation error when submitting empty form', () => {
+    const form = (fixture.nativeElement as HTMLElement).querySelector('form') as HTMLFormElement;
+    form.dispatchEvent(new Event('submit'));
+    fixture.detectChanges();
+
+    const banner = (fixture.nativeElement as HTMLElement).querySelector('.form-banner--error');
+    expect(banner).toBeTruthy();
+  });
 });

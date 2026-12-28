@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, Output, inject } from '@angular/core';
 
 interface PortfolioProject {
   readonly number: string;
@@ -19,6 +19,11 @@ interface PortfolioProject {
   styleUrl: './portfolio-showcase.component.css',
 })
 export class PortfolioShowcaseComponent {
+  @Input() embedded = false;
+  @Input() set selectedIndex(value: number) {
+    if (value >= 0 && value < this.projects.length) this.activeProject = value;
+  }
+  @Output() readonly selectedIndexChange = new EventEmitter<number>();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected activeProject = 0;
   private dragStartX = 0;
@@ -37,16 +42,27 @@ export class PortfolioShowcaseComponent {
   ];
 
   protected move(direction: -1 | 1): void {
+    const next = Math.max(0, Math.min(this.projects.length - 1, this.activeProject + direction));
+    if (this.embedded) {
+      this.activeProject = next;
+      this.selectedIndexChange.emit(next);
+      return;
+    }
     const track = this.host.nativeElement.querySelector<HTMLElement>('.portfolio__track');
     const cards = track?.querySelectorAll<HTMLElement>('.portfolio-card');
     if (!track || !cards?.length) return;
-    this.activeProject = Math.max(0, Math.min(cards.length - 1, this.activeProject + direction));
+    this.activeProject = next;
     const trackBounds = track.getBoundingClientRect();
     const cardBounds = cards[this.activeProject].getBoundingClientRect();
     const cardCenter = cardBounds.left + cardBounds.width / 2;
     const trackCenter = trackBounds.left + track.clientWidth / 2;
     const targetScroll = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, track.scrollLeft + cardCenter - trackCenter));
     track.scrollTo({ left: targetScroll, behavior: 'smooth' });
+  }
+
+  protected selectProject(index: number): void {
+    this.activeProject = Math.max(0, Math.min(this.projects.length - 1, index));
+    this.selectedIndexChange.emit(this.activeProject);
   }
 
   protected startDrag(event: PointerEvent): void {

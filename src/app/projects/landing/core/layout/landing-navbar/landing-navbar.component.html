@@ -10,13 +10,13 @@
       @for (item of NAVIGATION_ITEMS; track item.href) {
         <a class="navbar__link" [href]="item.href" (click)="navigateTo($event, item.href)">{{ item.label }}</a>
       }
-      <a class="button button--small navbar__mobile-cta" href="#contact" (click)="navigateTo($event, '#contact')">
-        Let's talk <landing-icon name="arrow-up-right" [size]="16" />
+      <a class="button button--small navbar__mobile-cta" href="/pricing" target="_blank" rel="noopener noreferrer" (click)="closeMenu()">
+        View Pricing <landing-icon name="arrow-up-right" [size]="16" />
       </a>
     </div>
 
-    <a class="button button--small navbar__desktop-cta" href="#contact" (click)="navigateTo($event, '#contact')">
-      Let's talk <landing-icon name="arrow-up-right" [size]="16" />
+    <a class="button button--small navbar__desktop-cta" href="/pricing" target="_blank" rel="noopener noreferrer">
+      View Pricing <landing-icon name="arrow-up-right" [size]="16" />
     </a>
 
     <button

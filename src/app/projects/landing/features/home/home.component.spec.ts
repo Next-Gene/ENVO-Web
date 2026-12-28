@@ -19,4 +19,20 @@ describe('HomeComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('switches between Laptop View and Mobile View', () => {
+    const host = fixture.nativeElement as HTMLElement;
+    const laptopEl = host.querySelector('.device-3d--laptop') as HTMLElement;
+    const mobileEl = host.querySelector('.device-3d--mobile') as HTMLElement;
+    const buttons = host.querySelectorAll('.device-toggle');
+
+    expect(laptopEl.classList.contains('is-active')).toBe(true);
+    expect(mobileEl.classList.contains('is-active')).toBe(false);
+
+    (buttons[1] as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(laptopEl.classList.contains('is-active')).toBe(false);
+    expect(mobileEl.classList.contains('is-active')).toBe(true);
+  });
 });

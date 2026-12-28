@@ -8,10 +8,12 @@ import {
   OnDestroy,
   PLATFORM_ID,
   inject,
+  signal,
 } from '@angular/core';
 
 import { LandingIconComponent } from '../../core/layout/landing-icon/landing-icon.component';
-import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
+import { PortfolioShowcaseComponent } from '../portfolio-showcase/portfolio-showcase.component';
+import { ProductShowcaseComponent } from '../product-showcase/product-showcase.component';
 
 interface SpaceParticle {
   x: number;
@@ -26,12 +28,45 @@ interface SpaceParticle {
 @Component({
   selector: 'landing-home',
   standalone: true,
-  imports: [LandingIconComponent],
+  imports: [LandingIconComponent, ProductShowcaseComponent, PortfolioShowcaseComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
+  protected readonly activeDevice = signal<'laptop' | 'mobile'>('laptop');
+  protected readonly laptopPageIndex = signal(0);
+  protected readonly mobilePageIndex = signal(0);
+
+  protected readonly laptopPages = [
+    'Project Management',
+    'Chat Workspace',
+    'GitHub Integration',
+    'Developer Dashboard',
+  ] as const;
+
+  protected readonly mobilePages = [
+    'Home',
+    'Channel',
+    'Direct',
+    'Profile',
+    'Inbox',
+    'Settings',
+    'Moderation',
+    'Video',
+  ] as const;
+
+  protected selectDevice(device: 'laptop' | 'mobile'): void {
+    this.activeDevice.set(device);
+  }
+
+  protected selectLaptopPage(index: number): void {
+    this.laptopPageIndex.set(index);
+  }
+
+  protected selectMobilePage(index: number): void {
+    this.mobilePageIndex.set(index);
+  }
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly zone = inject(NgZone);
   private readonly platformId = inject(PLATFORM_ID);
@@ -50,25 +85,39 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private readonly reducedMotion = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private resizeObserver?: ResizeObserver;
   private intersectionObserver?: IntersectionObserver;
+  private artEl: HTMLElement | null = null;
+  private sceneEl: HTMLElement | null = null;
+  private hostBounds: DOMRect | null = null;
+  private artBounds: DOMRect | null = null;
+  private tiltFrame = 0;
+
   private readonly handlePointerMove = (event: PointerEvent): void => {
     if (!this.pointerQuery?.matches || event.pointerType === 'touch') return;
-    const bounds = this.host.nativeElement.getBoundingClientRect();
+    const bounds = this.hostBounds ?? this.host.nativeElement.getBoundingClientRect();
     this.pointer.targetX = event.clientX - bounds.left;
     this.pointer.targetY = event.clientY - bounds.top;
     this.pointer.active = true;
-    const art = this.host.nativeElement.querySelector<HTMLElement>('.hero-art');
-    const scene = this.host.nativeElement.querySelector<HTMLElement>('.hero-art__scene');
-    if (!art || !scene) return;
-    const artBounds = art.getBoundingClientRect();
-    const horizontal = Math.max(-1, Math.min(1, (event.clientX - artBounds.left) / artBounds.width * 2 - 1));
-    const vertical = Math.max(-1, Math.min(1, (event.clientY - artBounds.top) / artBounds.height * 2 - 1));
-    scene.style.setProperty('--scene-tilt-x', `${(-vertical * 18).toFixed(2)}deg`);
-    scene.style.setProperty('--scene-tilt-y', `${(horizontal * 22).toFixed(2)}deg`);
+    if (!this.artEl || !this.sceneEl || this.tiltFrame) return;
+    const clientX = event.clientX;
+    const clientY = event.clientY;
+    this.tiltFrame = requestAnimationFrame(() => {
+      this.tiltFrame = 0;
+      if (!this.artEl || !this.sceneEl) return;
+      const artBounds = this.artBounds ?? this.artEl.getBoundingClientRect();
+      const horizontal = Math.max(-1, Math.min(1, ((clientX - artBounds.left) / Math.max(1, artBounds.width)) * 2 - 1));
+      const vertical = Math.max(-1, Math.min(1, ((clientY - artBounds.top) / Math.max(1, artBounds.height)) * 2 - 1));
+      this.sceneEl.style.setProperty('--scene-tilt-x', `${(-vertical * 3.5).toFixed(2)}deg`);
+      this.sceneEl.style.setProperty('--scene-tilt-y', `${(horizontal * 4.5).toFixed(2)}deg`);
+    });
   };
   private readonly handlePointerLeave = (): void => {
     this.pointer.active = false;
-    this.host.nativeElement.querySelector<HTMLElement>('.hero-art__scene')?.style.setProperty('--scene-tilt-x', '0deg');
-    this.host.nativeElement.querySelector<HTMLElement>('.hero-art__scene')?.style.setProperty('--scene-tilt-y', '0deg');
+    if (this.tiltFrame) {
+      cancelAnimationFrame(this.tiltFrame);
+      this.tiltFrame = 0;
+    }
+    this.sceneEl?.style.setProperty('--scene-tilt-x', '0deg');
+    this.sceneEl?.style.setProperty('--scene-tilt-y', '0deg');
   };
   private readonly handleScroll = (): void => {
     const bounds = this.host.nativeElement.getBoundingClientRect();
@@ -82,6 +131,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     if (!canvas || !context) return;
     this.canvas = canvas;
     this.context = context;
+    this.artEl = this.host.nativeElement.querySelector<HTMLElement>('.hero-art');
+    this.sceneEl = this.host.nativeElement.querySelector<HTMLElement>('.device-stage__scene');
 
     this.zone.runOutsideAngular(() => {
       if (typeof ResizeObserver !== 'undefined') {
@@ -104,6 +155,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.stopAnimation();
+    if (this.tiltFrame) cancelAnimationFrame(this.tiltFrame);
     this.resizeObserver?.disconnect();
     this.intersectionObserver?.disconnect();
     this.host.nativeElement.removeEventListener('pointermove', this.handlePointerMove);
@@ -114,6 +166,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private resizeScene(): void {
     if (!this.canvas || !this.context) return;
     const bounds = this.host.nativeElement.getBoundingClientRect();
+    this.hostBounds = bounds;
+    this.artBounds = this.artEl ? this.artEl.getBoundingClientRect() : null;
     this.width = Math.max(1, bounds.width);
     this.height = Math.max(1, bounds.height);
     this.pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -123,7 +177,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.canvas.style.height = `${this.height}px`;
     this.context.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
     const mobile = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 700px)').matches;
-    const count = this.reducedMotion ? 34 : mobile ? 48 : Math.min(108, Math.round(this.width / 12));
+    const count = this.reducedMotion ? 26 : mobile ? 32 : Math.min(56, Math.round(this.width / 22));
     this.particles = Array.from({ length: count }, (_, index) => ({
       x: Math.random() * this.width,
       y: Math.random() * this.height,
@@ -163,11 +217,11 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     if (!context) return;
     const { width, height } = this;
     context.clearRect(0, 0, width, height);
-    const pointerEase = this.pointer.active ? .055 : .018;
+    const pointerEase = this.pointer.active ? .085 : .02;
     this.pointer.x += (this.pointer.targetX - this.pointer.x) * pointerEase;
     this.pointer.y += (this.pointer.targetY - this.pointer.y) * pointerEase;
-    const parallaxX = this.pointer.active ? (this.pointer.x / width - .5) * 28 : 0;
-    const parallaxY = this.pointer.active ? (this.pointer.y / height - .5) * 20 : 0;
+    const parallaxX = this.pointer.active ? (this.pointer.x / width - .5) * 26 : 0;
+    const parallaxY = this.pointer.active ? (this.pointer.y / height - .5) * 18 : 0;
     const scrollShift = this.scrollDepth * 46;
     const pointerInfluenceX = this.pointer.active ? this.pointer.x : -10000;
     const pointerInfluenceY = this.pointer.active ? this.pointer.y : -10000;
@@ -181,29 +235,29 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       const dx = x - pointerInfluenceX;
       const dy = y - pointerInfluenceY;
       const distance = Math.hypot(dx, dy);
-      if (distance < 155 && distance > .01) {
-        const influence = (1 - distance / 155) * particle.depth * 17;
+      if (distance < 130 && distance > .01) {
+        const influence = (1 - distance / 130) * particle.depth * 18;
         x += (dx / distance) * influence;
         y += (dy / distance) * influence;
       }
       const twinkle = .72 + Math.sin(time * 1.2 + particle.phase) * .2;
-      return { x, y, particle, opacity: particle.alpha * twinkle, glow: this.pointer.active && distance < 165 ? (1 - distance / 165) * .6 : 0 };
+      return { x, y, particle, opacity: particle.alpha * twinkle, glow: this.pointer.active && distance < 135 ? (1 - distance / 135) * .65 : 0 };
     });
 
     // Light, sparse links lend the nearby particle field a sense of spatial structure.
     if (this.pointer.active) {
-      const nearby = positions.filter((point) => point.particle.depth > .55 && Math.hypot(point.x - this.pointer.x, point.y - this.pointer.y) < 170).slice(0, 15);
+      const nearby = positions.filter((point) => point.particle.depth > .45 && Math.hypot(point.x - this.pointer.x, point.y - this.pointer.y) < 135).slice(0, 14);
       for (let i = 0; i < nearby.length; i++) {
         for (let j = i + 1; j < nearby.length; j++) {
           const first = nearby[i];
           const second = nearby[j];
           const distance = Math.hypot(first.x - second.x, first.y - second.y);
-          if (distance > 78) continue;
+          if (distance > 80) continue;
           context.beginPath();
           context.moveTo(first.x, first.y);
           context.lineTo(second.x, second.y);
-          context.strokeStyle = `rgba(0, 157, 169, ${(1 - distance / 78) * .24})`;
-          context.lineWidth = .7;
+          context.strokeStyle = `rgba(0, 157, 169, ${(1 - distance / 80) * .36})`;
+          context.lineWidth = .85;
           context.stroke();
         }
       }
@@ -227,21 +281,25 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
     for (const point of positions) {
       context.beginPath();
-      context.arc(point.x, point.y, point.particle.radius + point.glow * 1.6, 0, Math.PI * 2);
-      context.fillStyle = `rgba(89, 67, 223, ${Math.min(.82, point.opacity + point.glow)})`;
-      context.shadowBlur = point.glow ? 10 : 0;
-      context.shadowColor = 'rgba(82, 210, 202, .65)';
+      context.arc(point.x, point.y, point.particle.radius + point.glow * 1.4, 0, Math.PI * 2);
+      context.fillStyle = point.glow > 0
+        ? `rgba(0, 157, 169, ${Math.min(.85, point.opacity + point.glow)})`
+        : `rgba(89, 67, 223, ${point.opacity})`;
       context.fill();
-      context.shadowBlur = 0;
     }
 
     if (this.pointer.active) {
-      const aura = context.createRadialGradient(this.pointer.x, this.pointer.y, 0, this.pointer.x, this.pointer.y, 280);
-      aura.addColorStop(0, 'rgba(0, 157, 169, .34)');
-      aura.addColorStop(.42, 'rgba(89, 67, 223, .19)');
-      aura.addColorStop(1, 'rgba(89, 67, 223, 0)');
-      context.fillStyle = aura;
-      context.fillRect(this.pointer.x - 280, this.pointer.y - 280, 560, 560);
+      const ripple = 32 + Math.sin(time * 2.4) * 3;
+      context.beginPath();
+      context.arc(this.pointer.x, this.pointer.y, ripple, 0, Math.PI * 2);
+      context.strokeStyle = 'rgba(0, 157, 169, .24)';
+      context.lineWidth = 1;
+      context.stroke();
+
+      context.beginPath();
+      context.arc(this.pointer.x, this.pointer.y, 4, 0, Math.PI * 2);
+      context.fillStyle = 'rgba(89, 67, 223, .45)';
+      context.fill();
     }
   }
 }

@@ -12,14 +12,14 @@ export const COMPANY_DESCRIPTION =
 
 export const CONTACT_EMAIL = '';
 
+export const GITHUB_URL = '';
+
 export const NAVIGATION_ITEMS: readonly LandingNavigationItem[] = [
   { label: 'Home', href: '#home' },
   { label: 'About us', href: '#about' },
   { label: 'Expertise', href: '#services' },
   { label: 'Why us', href: '#why-us' },
   { label: 'Our approach', href: '#engineering' },
-  { label: 'Product', href: '#product-showcase' },
-  { label: 'ENVO Chat', href: '#portfolio' },
   { label: 'Contact', href: '#contact' },
 ];
 

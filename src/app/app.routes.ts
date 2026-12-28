@@ -8,6 +8,10 @@ export const routes: Routes = [
     loadChildren: () => import('./projects/landing/landing.routes').then((m) => m.LANDING_ROUTES),
   },
   {
+    path: 'pricing',
+    loadComponent: () => import('./projects/landing/features/pricing/pricing.component').then((m) => m.PricingComponent),
+  },
+  {
     path: 'dashboard',
     loadChildren: () => import('./projects/dashboard/dashboard.routes').then((m) => m.DASHBOARD_ROUTES),
   },

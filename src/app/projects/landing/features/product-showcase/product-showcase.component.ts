@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 
 interface ProductTab {
   readonly label: string;
@@ -17,6 +17,11 @@ interface ProductTab {
   styleUrl: './product-showcase.component.css',
 })
 export class ProductShowcaseComponent {
+  @Input() embedded = false;
+  @Input() set selectedIndex(value: number) {
+    if (value >= 0 && value < this.products.length) this.activeProduct = value;
+  }
+  @Output() readonly selectedIndexChange = new EventEmitter<number>();
   protected activeProduct = 0;
 
   protected readonly products: readonly ProductTab[] = [
@@ -30,6 +35,7 @@ export class ProductShowcaseComponent {
 
   protected selectProduct(index: number): void {
     this.activeProduct = index;
+    this.selectedIndexChange.emit(index);
   }
 
   protected handleTabKeydown(event: KeyboardEvent, index: number): void {

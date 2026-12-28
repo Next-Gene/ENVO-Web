@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { COMPANY_NAME, NAVIGATION_ITEMS } from '../../constants/landing-content';
 import { LandingIconComponent } from '../landing-icon/landing-icon.component';
@@ -12,6 +13,8 @@ import { LandingIconComponent } from '../landing-icon/landing-icon.component';
   styleUrl: './landing-navbar.component.css',
 })
 export class LandingNavbarComponent {
+  private readonly router = inject(Router, { optional: true });
+
   protected readonly COMPANY_NAME = COMPANY_NAME;
   protected readonly NAVIGATION_ITEMS = NAVIGATION_ITEMS;
   protected menuOpen = false;
@@ -24,18 +27,30 @@ export class LandingNavbarComponent {
     this.menuOpen = false;
   }
 
+  protected navigateToPricing(event: MouseEvent): void {
+    this.closeMenu();
+    if (!this.router) return;
+    event.preventDefault();
+    void this.router.navigate(['/pricing']);
+  }
+
   protected navigateTo(event: MouseEvent, href: string): void {
-    const target = document.getElementById(href.slice(1));
+    this.closeMenu();
+    const fragment = href.startsWith('#') ? href.slice(1) : href;
+    const target = document.getElementById(fragment);
+
     if (!target) {
-      this.closeMenu();
+      if (this.router && href.startsWith('#')) {
+        event.preventDefault();
+        void this.router.navigate(['/'], { fragment });
+      }
       return;
     }
 
     event.preventDefault();
-    this.closeMenu();
     if (window.location.hash !== href) window.history.pushState(null, '', href);
     target.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      behavior: typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       block: 'start',
     });
   }
