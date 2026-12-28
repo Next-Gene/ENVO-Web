@@ -95,48 +95,6 @@
         </div>
       </div>
 
-      <div class="device-pages" role="tablist" [attr.aria-label]="activeDevice() === 'laptop' ? 'Switch laptop workspace page' : 'Switch mobile chat screen'">
-        @if (activeDevice() === 'laptop') {
-          @for (page of laptopPages; track page; let idx = $index) {
-            <button
-              type="button"
-              role="tab"
-              class="device-page-tab"
-              [class.is-active]="laptopPageIndex() === idx"
-              [attr.aria-selected]="laptopPageIndex() === idx"
-              (click)="selectLaptopPage(idx)"
-            >
-              {{ page }}
-            </button>
-          }
-        } @else {
-          <div class="mobile-switcher">
-            <button
-              type="button"
-              class="mobile-switcher__btn"
-              aria-label="Previous screen"
-              [disabled]="mobilePageIndex() === 0"
-              (click)="selectMobilePage(mobilePageIndex() - 1)"
-            >
-              <landing-icon name="arrow-right" [size]="14" />
-            </button>
-            <div class="mobile-switcher__center">
-              <span class="mobile-switcher__label">{{ mobilePages[mobilePageIndex()] }}</span>
-              <span class="mobile-switcher__count">{{ mobilePageIndex() + 1 }} / {{ mobilePages.length }}</span>
-            </div>
-            <button
-              type="button"
-              class="mobile-switcher__btn mobile-switcher__btn--next"
-              aria-label="Next screen"
-              [disabled]="mobilePageIndex() === mobilePages.length - 1"
-              (click)="selectMobilePage(mobilePageIndex() + 1)"
-            >
-              <landing-icon name="arrow-right" [size]="14" />
-            </button>
-          </div>
-        }
-      </div>
-
       <div class="hero-art__caption"><span class="hero-art__caption-mark"></span>Interactive preview · {{ activeDevice() === 'laptop' ? laptopPages[laptopPageIndex()] : 'ENVO Chat · ' + mobilePages[mobilePageIndex()] }}</div>
     </div>
   </div>

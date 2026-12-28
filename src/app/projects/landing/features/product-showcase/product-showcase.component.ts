@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, Output, inject } from '@angular/core';
 
 interface ProductTab {
   readonly label: string;
@@ -17,9 +17,14 @@ interface ProductTab {
   styleUrl: './product-showcase.component.css',
 })
 export class ProductShowcaseComponent {
+  private readonly cdr = inject(ChangeDetectorRef);
+
   @Input() embedded = false;
   @Input() set selectedIndex(value: number) {
-    if (value >= 0 && value < this.products.length) this.activeProduct = value;
+    if (value >= 0 && value < this.products.length) {
+      this.activeProduct = value;
+      this.cdr.markForCheck();
+    }
   }
   @Output() readonly selectedIndexChange = new EventEmitter<number>();
   protected activeProduct = 0;
@@ -35,6 +40,7 @@ export class ProductShowcaseComponent {
 
   protected selectProduct(index: number): void {
     this.activeProduct = index;
+    this.cdr.markForCheck();
     this.selectedIndexChange.emit(index);
   }
 

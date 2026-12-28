@@ -1,11 +1,35 @@
 @if (embedded) {
   <div class="embedded-mobile">
-    <div class="embedded-mobile__screen">
+    <div class="embedded-mobile__screen" (click)="selectProject((activeProject + 1) % projects.length)">
       <img
         class="embedded-mobile__img"
         [src]="projects[activeProject].image"
         [alt]="projects[activeProject].description"
       />
+    </div>
+    <div class="embedded-mobile__bar">
+      <button
+        type="button"
+        class="embedded-mobile__btn"
+        aria-label="Previous screen"
+        [disabled]="activeProject === 0"
+        (click)="move(-1); $event.stopPropagation()"
+      >
+        ←
+      </button>
+      <div class="embedded-mobile__meta">
+        <span class="embedded-mobile__title">{{ projects[activeProject].client }}</span>
+        <span class="embedded-mobile__count">{{ activeProject + 1 }} / {{ projects.length }}</span>
+      </div>
+      <button
+        type="button"
+        class="embedded-mobile__btn"
+        aria-label="Next screen"
+        [disabled]="activeProject === projects.length - 1"
+        (click)="move(1); $event.stopPropagation()"
+      >
+        →
+      </button>
     </div>
   </div>
 } @else {

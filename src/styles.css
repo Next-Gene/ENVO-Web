@@ -1,7 +1,10 @@
 @import "tailwindcss";
 @import "tailwindcss-primeui";
 @import "primeicons/primeicons.css";
-@import "./design-system/index.css";
+@import "./design-system/tokens/tokens.css";
+@import "./design-system/theme/scrollbar.css";
+@import "./design-system/ui/components.css";
+@import "./design-system/ui/sections.css";
 
 @theme inline {
   --color-accent: var(--envo-primary);

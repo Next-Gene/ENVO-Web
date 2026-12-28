@@ -1,5 +1,8 @@
 import '@angular/compiler';
-import '../../../design-system/index.css';
+import '../../../design-system/tokens/tokens.css';
+import '../../../design-system/theme/scrollbar.css';
+import '../../../design-system/ui/components.css';
+import '../../../design-system/ui/sections.css';
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
