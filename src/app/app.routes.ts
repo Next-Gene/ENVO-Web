@@ -4,8 +4,11 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    pathMatch: 'full',
     loadChildren: () => import('./projects/landing/landing.routes').then((m) => m.LANDING_ROUTES),
+  },
+  {
+    path: 'pricing',
+    loadComponent: () => import('./projects/landing/features/pricing/pricing.component').then((m) => m.PricingComponent),
   },
   {
     path: 'dashboard',

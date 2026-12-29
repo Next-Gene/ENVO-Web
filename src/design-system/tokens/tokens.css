@@ -1,0 +1,129 @@
+/* ==========================================================================
+   ENVO Design System — Tokens
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent Colors */
+  --envo-primary: #5943df;
+  --envo-primary-hover: #4732c6;
+  --envo-primary-bright: #7765f0;
+  --envo-primary-soft: #f0edff;
+  --envo-accent: #009da9;
+  --envo-accent-soft: #e4f7f6;
+  --envo-focus: #16a9b0;
+
+  /* Background & Surface Colors */
+  --envo-background: #ffffff;
+  --envo-surface: #ffffff;
+  --envo-surface-subtle: #f5f4fb;
+  --envo-surface-hero: #f4f2ff;
+  --envo-surface-dark: #242139;
+  --envo-surface-header: rgb(255 255 255 / 94%);
+
+  /* Text Colors */
+  --envo-text-primary: #201d32;
+  --envo-text-secondary: #666577;
+  --envo-text-muted: #aaa9b7;
+  --envo-text-inverse: #ffffff;
+
+  /* Border Colors */
+  --envo-border: #e9e7f0;
+  --envo-border-strong: #dcd9e8;
+  --envo-border-accent: #c9c2f3;
+
+  /* Typography */
+  --envo-font-sans: Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --envo-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --envo-text-xs: 0.75rem;
+  --envo-text-sm: 0.875rem;
+  --envo-text-base: 1rem;
+  --envo-text-lg: 1.125rem;
+  --envo-text-xl: 1.25rem;
+
+  /* Spacing & Layout */
+  --envo-container-max: 76rem;
+  --envo-section-py: clamp(5rem, 9vw, 8rem);
+
+  /* Radii */
+  --envo-radius-sm: 0.5rem;
+  --envo-radius: 0.75rem;
+  --envo-radius-lg: 1.1rem;
+  --envo-radius-pill: 9999px;
+
+  /* Shadows */
+  --envo-shadow-sm: 0 4px 14px rgb(32 29 50 / 6%);
+  --envo-shadow: 0 18px 45px rgb(32 29 50 / 10%);
+  --envo-shadow-lg: 0 26px 80px rgb(48 42 97 / 14%);
+
+  /* Transitions */
+  --envo-transition: 180ms cubic-bezier(.2, .75, .25, 1);
+  --envo-transition-slow: 420ms cubic-bezier(.16, 1, .3, 1);
+
+  /* Landing Theme Token Aliases */
+  --landing-accent: var(--envo-primary);
+  --landing-accent-hover: var(--envo-primary-hover);
+  --landing-accent-bright: var(--envo-primary-bright);
+  --landing-accent-soft: var(--envo-primary-soft);
+  --landing-teal: var(--envo-accent);
+  --landing-teal-soft: var(--envo-accent-soft);
+  --landing-ink: var(--envo-text-primary);
+  --landing-muted: var(--envo-text-secondary);
+  --landing-muted-light: var(--envo-text-muted);
+  --landing-line: var(--envo-border);
+  --landing-line-strong: var(--envo-border-strong);
+  --landing-card-hover: var(--envo-border-accent);
+  --landing-focus: var(--envo-focus);
+  --landing-header: var(--envo-surface-header);
+  --landing-surface: var(--envo-surface);
+  --landing-subtle: var(--envo-surface-subtle);
+  --landing-hero: var(--envo-surface-hero);
+  --landing-hero-glow: rgb(82 210 202 / 8%);
+  --landing-about-watermark: rgb(89 67 223 / 5%);
+  --landing-art-ring: rgb(89 67 223 / 13%);
+  --landing-art-halo: rgb(89 67 223 / 9%);
+  --landing-map-line: rgb(89 67 223 / 24%);
+  --landing-node: rgb(255 255 255 / 92%);
+  --landing-node-line: rgb(89 67 223 / 16%);
+  --landing-node-core: #4632bf;
+  --landing-node-core-line: rgb(255 255 255 / 36%);
+  --landing-node-core-ring: rgb(89 67 223 / 9%);
+  --landing-node-core-muted: #d5d0ff;
+  --landing-direction: #eff8f9;
+  --landing-direction-stamp: rgb(0 157 169 / 38%);
+  --landing-direction-rule: rgb(0 157 169 / 16%);
+  --landing-direction-band: #292541;
+  --landing-direction-muted: #dedbea;
+  --landing-process-line: #dcd9e9;
+  --landing-process-node-border: #faf9fe;
+  --landing-process-node-ring: #dedaf7;
+  --landing-contact: #282440;
+  --landing-contact-eyebrow: #c5bfff;
+  --landing-contact-teal: #52d2ca;
+  --landing-contact-muted: #d1cfdf;
+  --landing-contact-subtle: #aaa7bd;
+  --landing-contact-ring: rgb(255 255 255 / 12%);
+  --landing-contact-ring-inner: rgb(255 255 255 / 8%);
+  --landing-contact-button-hover: #efedff;
+  --landing-engineering: var(--envo-surface-dark);
+  --landing-engineering-ink: #fff;
+  --landing-engineering-muted: #c7c4d9;
+  --landing-engineering-grid: rgb(190 184 230 / 14%);
+  --landing-engineering-glow: rgb(82 210 202 / 55%);
+  --landing-engineering-ring: rgb(255 255 255 / 13%);
+  --landing-engineering-wire: rgb(206 200 240 / 44%);
+  --landing-engineering-node: rgb(46 43 72 / 94%);
+  --landing-engineering-node-line: rgb(255 255 255 / 15%);
+  --landing-engineering-dot-ring: rgb(82 210 202 / 16%);
+  --landing-engineering-core: #4531bb;
+  --landing-engineering-core-light: #6751de;
+  --landing-engineering-core-line: rgb(255 255 255 / 45%);
+  --landing-engineering-core-ring: rgb(143 126 242 / 12%);
+  --landing-engineering-orbit: rgb(255 255 255 / 43%);
+  --landing-engineering-pulse-ring: rgb(82 210 202 / 22%);
+  --landing-engineering-rule: rgb(255 255 255 / 17%);
+  --landing-footer: #211e34;
+  --landing-footer-ink: #fff;
+  --landing-footer-muted: #c2c0d0;
+  --landing-footer-subtle: #9491a6;
+  --landing-footer-line: rgb(255 255 255 / 12%);
+}

@@ -1,0 +1,22 @@
+<section class="why section" id="why-us" aria-labelledby="why-title">
+  <div class="container why__layout">
+    <div class="why__intro">
+      <landing-section-heading
+        headingId="why-title"
+        eyebrow="Why partner with us"
+        title="Build with clarity. Move with purpose."
+        description="Good engineering begins with understanding the whole picture: the people doing the work, the systems they depend on, and the direction they are moving toward."
+      />
+      <a class="text-link" href="#process">See how we work <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="why__list" landingReveal>
+      @for (value of COMPANY_VALUES; track value.title; let index = $index) {
+        <article class="value-row">
+          <span class="value-row__number">0{{ index + 1 }}</span>
+          <span class="value-row__icon"><landing-icon [name]="value.icon" [size]="19" /></span>
+          <div><h3>{{ value.title }}</h3><p>{{ value.description }}</p></div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

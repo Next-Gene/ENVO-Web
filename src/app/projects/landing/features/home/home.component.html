@@ -1,0 +1,102 @@
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero__backdrop" aria-hidden="true"></div>
+  <canvas #spaceCanvas class="hero__space" aria-hidden="true"></canvas>
+  <div class="hero__brand-reveal" aria-label="ENVO"><span class="hero__brand-word"><i>E</i><i>N</i><i>V</i><i>O</i></span><i class="hero__brand-rule"></i></div>
+  <div class="container hero__layout">
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="eyebrow__dot"></span> ENVO · Unified engineering workspace</p>
+      <h1 id="hero-title">One workspace for <span>modern engineering teams.</span></h1>
+      <p class="hero__description">
+        ENVO brings project planning, team chat, repository activity, and delivery insights into a single connected platform—eliminating tool fragmentation so teams can focus on building reliable software.
+      </p>
+      <ul class="hero__highlights" aria-label="Key platform capabilities">
+        <li><landing-icon name="check" [size]="16" /><span>Organize roadmaps, backlogs, and milestones without context switching</span></li>
+        <li><landing-icon name="check" [size]="16" /><span>Keep channels, direct messages, and code activity in one place</span></li>
+        <li><landing-icon name="check" [size]="16" /><span>Give engineering leaders and businesses clear visibility into progress</span></li>
+      </ul>
+      <div class="hero__actions">
+        <a class="button" href="#about">Explore ENVO <landing-icon name="arrow-right" [size]="18" /></a>
+        <a class="button button--outline" href="#contact">Get in touch</a>
+      </div>
+      <div class="hero__note"><span class="hero__note-line"></span><span>Built for clarity, alignment, and steady delivery.</span></div>
+    </div>
+
+    <div class="hero-art">
+      <div class="device-controls" role="group" aria-label="Switch device preview">
+        <button
+          type="button"
+          class="device-toggle"
+          [class.is-active]="activeDevice() === 'laptop'"
+          [attr.aria-pressed]="activeDevice() === 'laptop'"
+          (click)="selectDevice('laptop')"
+        >
+          <landing-icon name="globe" [size]="15" />
+          <span>Laptop View</span>
+        </button>
+        <button
+          type="button"
+          class="device-toggle"
+          [class.is-active]="activeDevice() === 'mobile'"
+          [attr.aria-pressed]="activeDevice() === 'mobile'"
+          (click)="selectDevice('mobile')"
+        >
+          <landing-icon name="mobile" [size]="15" />
+          <span>Mobile View</span>
+        </button>
+      </div>
+
+      <div class="device-stage" [class.is-mobile]="activeDevice() === 'mobile'">
+        <div class="device-stage__halo" aria-hidden="true"></div>
+        <div class="device-stage__scene">
+          <!-- 3D Laptop Device -->
+          <div class="device-3d device-3d--laptop" [class.is-active]="activeDevice() === 'laptop'" [attr.aria-hidden]="activeDevice() !== 'laptop'">
+            <div class="laptop-lid">
+              <div class="laptop-camera" aria-hidden="true"></div>
+              <div class="laptop-bezel">
+                <div class="laptop-screen">
+                  <div class="laptop-screen__glare" aria-hidden="true"></div>
+                  <div class="laptop-viewport">
+                    <landing-product-showcase
+                      [embedded]="true"
+                      [selectedIndex]="laptopPageIndex()"
+                      (selectedIndexChange)="laptopPageIndex.set($event)"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-hinge" aria-hidden="true"></div>
+            <div class="laptop-base" aria-hidden="true">
+              <div class="laptop-notch"></div>
+            </div>
+            <div class="device-shadow device-shadow--laptop" aria-hidden="true"></div>
+          </div>
+
+          <!-- 3D Smartphone Device -->
+          <div class="device-3d device-3d--mobile" [class.is-active]="activeDevice() === 'mobile'" [attr.aria-hidden]="activeDevice() !== 'mobile'">
+            <div class="smartphone-body">
+              <div class="smartphone-button smartphone-button--left-1" aria-hidden="true"></div>
+              <div class="smartphone-button smartphone-button--left-2" aria-hidden="true"></div>
+              <div class="smartphone-button smartphone-button--right" aria-hidden="true"></div>
+              <div class="smartphone-bezel">
+                <div class="smartphone-island" aria-hidden="true"><span></span></div>
+                <div class="smartphone-screen">
+                  <div class="smartphone-screen__glare" aria-hidden="true"></div>
+                  <landing-portfolio-showcase
+                    [embedded]="true"
+                    [selectedIndex]="mobilePageIndex()"
+                    (selectedIndexChange)="mobilePageIndex.set($event)"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="device-shadow device-shadow--mobile" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art__caption"><span class="hero-art__caption-mark"></span>Interactive preview · {{ activeDevice() === 'laptop' ? laptopPages[laptopPageIndex()] : 'ENVO Chat · ' + mobilePages[mobilePageIndex()] }}</div>
+    </div>
+  </div>
+  <div class="container hero__bottom"><span>Engineering with purpose</span><span></span><span>Designed for your next step</span></div>
+</section>

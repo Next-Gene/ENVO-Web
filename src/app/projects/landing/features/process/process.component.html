@@ -1,0 +1,22 @@
+<section class="process section" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <landing-section-heading
+      headingId="process-title"
+      eyebrow="A considered approach"
+      title="Make the complex workable."
+      description="We value a clear view of what matters, a thoughtful plan, and steady collaboration from first questions through delivery."
+      [centered]="true"
+    />
+    <ol class="process__steps">
+      @for (step of PROCESS_STEPS; track step.number) {
+        <li class="process-step" landingReveal>
+          <span class="process-step__number">{{ step.number }}</span>
+          <span class="process-step__node" aria-hidden="true"></span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+    <p class="process__note"><span></span>Good collaboration continues at every step.</p>
+  </div>
+</section>

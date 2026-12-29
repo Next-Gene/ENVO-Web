@@ -1,0 +1,89 @@
+<div class="pricing-page">
+  <landing-navbar />
+
+  <main id="main-content" class="pricing-main">
+    <section class="pricing-hero container" aria-labelledby="pricing-title">
+      <p class="pricing-eyebrow"><span aria-hidden="true"></span> Plans &amp; Pricing</p>
+      <h1 id="pricing-title">Simple, transparent plans for <span>growing engineering teams.</span></h1>
+      <p class="pricing-subtitle">
+        Choose the workspace structure that fits how your team plans, communicates, and ships software. Final tier pricing is currently being finalized—reach out to discuss early access or custom team needs.
+      </p>
+    </section>
+
+    <section class="pricing-plans container" aria-label="Subscription plans">
+      <div class="plans-grid">
+        @for (plan of plans; track plan.name) {
+          <article class="plan-card" [class.plan-card--recommended]="plan.recommended">
+            @if (plan.recommended) {
+              <span class="plan-badge">Recommended</span>
+            }
+            <div class="plan-card__header">
+              <h2>{{ plan.name }}</h2>
+              <p class="plan-tagline">{{ plan.tagline }}</p>
+              <div class="plan-price">
+                <span class="plan-price__label">{{ plan.priceLabel }}</span>
+                <span class="plan-price__note">{{ plan.priceNote }}</span>
+              </div>
+            </div>
+
+            <a
+              class="plan-cta"
+              [class.plan-cta--primary]="plan.recommended"
+              href="/#contact"
+              (click)="navigateToContact($event)"
+            >
+              {{ plan.ctaLabel }}
+              <landing-icon name="arrow-up-right" [size]="16" />
+            </a>
+
+            <ul class="plan-features" [attr.aria-label]="plan.name + ' features'">
+              @for (feature of plan.features; track feature) {
+                <li>
+                  <landing-icon name="check" [size]="16" />
+                  <span>{{ feature }}</span>
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+
+      <p class="pricing-notice">
+        <landing-icon name="sparkles" [size]="15" />
+        <span>Pricing figures and workspace quotas will be published here once finalized. No online payment is processed on this preview.</span>
+      </p>
+    </section>
+
+    <section class="pricing-comparison container" aria-labelledby="comparison-title">
+      <div class="comparison-header">
+        <h2 id="comparison-title">Compare workspace capabilities</h2>
+        <p>Every plan is built on the same connected ENVO foundation.</p>
+      </div>
+
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col">Starter</th>
+              <th scope="col" class="is-recommended">Team</th>
+              <th scope="col">Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of comparisonRows; track row.capability) {
+              <tr>
+                <th scope="row">{{ row.capability }}</th>
+                <td>{{ row.starter }}</td>
+                <td class="is-recommended">{{ row.team }}</td>
+                <td>{{ row.enterprise }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <landing-footer />
+</div>

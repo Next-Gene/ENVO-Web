@@ -1,3 +1,38 @@
 @import "tailwindcss";
 @import "tailwindcss-primeui";
 @import "primeicons/primeicons.css";
+@import "./design-system/tokens/tokens.css";
+@import "./design-system/theme/scrollbar.css";
+@import "./design-system/ui/components.css";
+@import "./design-system/ui/sections.css";
+
+@theme inline {
+  --color-accent: var(--envo-primary);
+  --color-accent-hover: var(--envo-primary-hover);
+  --color-accent-soft: var(--envo-primary-soft);
+  --color-teal: var(--envo-accent);
+  --color-surface: var(--envo-surface);
+  --color-surface-subtle: var(--envo-surface-subtle);
+  --color-background: var(--envo-background);
+  --color-border: var(--envo-border);
+}
+
+@utility text-primary {
+  color: var(--envo-text-primary);
+}
+
+@utility text-secondary {
+  color: var(--envo-text-secondary);
+}
+
+@utility border-accent {
+  border-color: var(--envo-primary);
+}
+
+@utility rounded-envo {
+  border-radius: var(--envo-radius);
+}
+
+@utility shadow-envo {
+  box-shadow: var(--envo-shadow);
+}

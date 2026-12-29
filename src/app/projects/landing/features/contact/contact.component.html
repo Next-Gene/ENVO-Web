@@ -1,0 +1,156 @@
+<section class="contact section" id="contact" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <p class="contact__eyebrow"><span></span> Let's talk</p>
+      <h2 id="contact-title">Good engineering starts with a conversation.</h2>
+      <p class="contact__lead">
+        Have a complex system, an engineering challenge, or questions about ENVO plans? Share a few details and we'll help map the right path forward.
+      </p>
+
+      <div class="contact__cards" aria-label="How we can help">
+        <div class="contact__mini-card">
+          <span class="contact__mini-icon"><landing-icon name="layers" [size]="18" /></span>
+          <div>
+            <strong>Architecture &amp; Systems</strong>
+            <p>Technical direction for scalable software foundations.</p>
+          </div>
+        </div>
+        <div class="contact__mini-card">
+          <span class="contact__mini-icon"><landing-icon name="chat" [size]="18" /></span>
+          <div>
+            <strong>Workspace &amp; Pricing</strong>
+            <p>Early access, team setup, and partnership inquiries.</p>
+          </div>
+        </div>
+      </div>
+
+      @if (CONTACT_EMAIL) {
+        <a class="contact__direct-link" [href]="'mailto:' + CONTACT_EMAIL">
+          Or email us directly at {{ CONTACT_EMAIL }} <landing-icon name="arrow-up-right" [size]="15" />
+        </a>
+      }
+    </div>
+
+    <div class="contact__form-card">
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate class="contact-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="contact-full-name">Full Name <span aria-hidden="true">*</span></label>
+            <input
+              id="contact-full-name"
+              type="text"
+              formControlName="fullName"
+              placeholder="Jordan Davis"
+              autocomplete="name"
+              [class.is-invalid]="isFieldInvalid('fullName')"
+              [attr.aria-invalid]="isFieldInvalid('fullName')"
+              [attr.aria-describedby]="isFieldInvalid('fullName') ? 'error-fullName' : null"
+            />
+            @if (isFieldInvalid('fullName')) {
+              <span id="error-fullName" class="field-error" role="alert">
+                @if (contactForm.controls.fullName.errors?.['required']) {
+                  Full name is required.
+                } @else {
+                  Please enter at least 2 characters.
+                }
+              </span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
+            <input
+              id="contact-email"
+              type="email"
+              formControlName="email"
+              placeholder="jordan@company.com"
+              autocomplete="email"
+              [class.is-invalid]="isFieldInvalid('email')"
+              [attr.aria-invalid]="isFieldInvalid('email')"
+              [attr.aria-describedby]="isFieldInvalid('email') ? 'error-email' : null"
+            />
+            @if (isFieldInvalid('email')) {
+              <span id="error-email" class="field-error" role="alert">
+                @if (contactForm.controls.email.errors?.['required']) {
+                  Email address is required.
+                } @else {
+                  Please enter a valid email address.
+                }
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-subject">Subject / Reason for Contact <span aria-hidden="true">*</span></label>
+          <select
+            id="contact-subject"
+            formControlName="subject"
+            [class.is-invalid]="isFieldInvalid('subject')"
+            [attr.aria-invalid]="isFieldInvalid('subject')"
+            [attr.aria-describedby]="isFieldInvalid('subject') ? 'error-subject' : null"
+          >
+            <option value="" disabled>Select a reason for contact</option>
+            @for (option of subjectOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+          @if (isFieldInvalid('subject')) {
+            <span id="error-subject" class="field-error" role="alert">
+              Please select a subject.
+            </span>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message">Message / Describe Your Problem <span aria-hidden="true">*</span></label>
+          <textarea
+            id="contact-message"
+            rows="4"
+            formControlName="message"
+            placeholder="Tell us about your project, technical challenge, or question..."
+            [class.is-invalid]="isFieldInvalid('message')"
+            [attr.aria-invalid]="isFieldInvalid('message')"
+            [attr.aria-describedby]="isFieldInvalid('message') ? 'error-message' : null"
+          ></textarea>
+          @if (isFieldInvalid('message')) {
+            <span id="error-message" class="field-error" role="alert">
+              @if (contactForm.controls.message.errors?.['required']) {
+                Please describe your problem or inquiry.
+              } @else {
+                Please enter at least 10 characters.
+              }
+            </span>
+          }
+        </div>
+
+        @if (submitState() === 'error') {
+          <div class="form-banner form-banner--error" role="alert">
+            Please fix the highlighted fields before sending your message.
+          </div>
+        }
+
+        @if (submitState() === 'preview-submitted') {
+          <div class="form-banner form-banner--info" role="status">
+            <strong>Inquiry validated (Frontend Preview):</strong> All fields look good. No backend submission endpoint is connected in this preview.
+          </div>
+        }
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn" [disabled]="isSubmitting()">
+            @if (isSubmitting()) {
+              <span class="spinner" aria-hidden="true"></span>
+              <span>Sending...</span>
+            } @else {
+              <span>Send message</span>
+              <landing-icon name="arrow-up-right" [size]="17" />
+            }
+          </button>
+          @if (submitState() === 'preview-submitted') {
+            <button type="button" class="reset-btn" (click)="resetForm()">Clear form</button>
+          }
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
