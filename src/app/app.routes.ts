@@ -4,7 +4,6 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    pathMatch: 'full',
     loadChildren: () => import('./projects/landing/landing.routes').then((m) => m.LANDING_ROUTES),
   },
   {

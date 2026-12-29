@@ -1,4 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -26,6 +27,7 @@ import { LandingNavbarComponent } from '../core/layout/landing-navbar/landing-na
   selector: 'envo-landing',
   standalone: true,
   imports: [
+    RouterLink,
     LandingNavbarComponent,
     HomeComponent,
     AboutComponent,
